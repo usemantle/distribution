@@ -1,0 +1,6 @@
+apiVersion: v2
+name: mantle-satellite
+description: Standalone outbound satellite for AWS private database discovery and reverse tunneling.
+type: application
+version: 0.1.0
+appVersion: "latest"

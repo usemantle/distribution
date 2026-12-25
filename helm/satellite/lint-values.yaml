@@ -1,0 +1,9 @@
+satellite:
+  vpcId: vpc-0123456789abcdef0
+  awsRegion: us-east-1
+
+serviceAccount:
+  roleArn: arn:aws:iam::111111111111:role/mantle-satellite
+
+secrets:
+  seed: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=

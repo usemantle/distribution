@@ -1,0 +1,7 @@
+name: satellite
+description: Standalone Mantle satellite on AWS ECS Fargate or EKS.
+runtime:
+  name: nodejs
+  options:
+    nodeargs: --import tsx
+main: index.ts

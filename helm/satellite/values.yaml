@@ -1,0 +1,60 @@
+nameOverride: ""
+fullnameOverride: ""
+revisionHistoryLimit: 3
+terminationGracePeriodSeconds: 30
+
+deploymentAnnotations: {}
+podAnnotations: {}
+
+image:
+  repository: public.ecr.aws/usemantle/mantle-satellite
+  tag: ""
+  pullPolicy: ""
+  pullSecrets: []
+
+satellite:
+  region: us
+  vpcId: ""
+  awsRegion: ""
+
+secrets:
+  existingSecret: ""
+  seed: ""
+
+serviceAccount:
+  create: true
+  name: ""
+  annotations: {}
+  roleArn: ""
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    memory: 256Mi
+
+networkPolicy:
+  enabled: true
+  databasePort: 5432
+  databaseCidrs: []
+  extraEgress: []
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 65532
+  runAsGroup: 65532
+  fsGroup: 65532
+  seccompProfile:
+    type: RuntimeDefault
+
+containerSecurityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop:
+      - ALL
+
+nodeSelector: {}
+tolerations: []
+affinity: {}

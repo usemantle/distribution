@@ -1,0 +1,9 @@
+The satellite never listens. It dials {{ include "mantle-satellite.serverUrl" . }} and ingests through {{ include "mantle-satellite.apiUrl" . }}.
+
+Register the ML-DSA-65 public key in Mantle before expecting a successful handshake. Derive that key from the seed with:
+
+  kubectl -n {{ .Release.Namespace }} exec deploy/{{ include "mantle-satellite.fullname" . }} -- mantle-satellite keygen
+
+Confirm the process is healthy:
+
+  kubectl -n {{ .Release.Namespace }} exec deploy/{{ include "mantle-satellite.fullname" . }} -- mantle-satellite healthcheck

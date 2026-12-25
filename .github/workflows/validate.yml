@@ -1,0 +1,29 @@
+name: Validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  helm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/setup-helm@v4
+      - run: helm lint helm/satellite -f helm/satellite/lint-values.yaml
+      - run: helm template satellite helm/satellite -f helm/satellite/lint-values.yaml > /dev/null
+
+  terraform:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        module:
+          - terraform/satellite/ecs
+          - terraform/satellite/eks
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform fmt -check -recursive ${{ matrix.module }}
+      - run: terraform -chdir=${{ matrix.module }} init -backend=false
+      - run: terraform -chdir=${{ matrix.module }} validate

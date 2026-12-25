@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "mantle-satellite.fullname" . }}
+  labels:
+    {{- include "mantle-satellite.labels" . | nindent 4 }}
+data:
+  MANTLE_SATELLITE_SERVER_URL: {{ include "mantle-satellite.serverUrl" . | quote }}
+  MANTLE_SATELLITE_API_URL: {{ include "mantle-satellite.apiUrl" . | quote }}
+  MANTLE_SATELLITE_NAME: {{ include "mantle-satellite.fullname" . | quote }}
+  MANTLE_SATELLITE_KEY_DIR: "/tmp/satellite"
+  MANTLE_SATELLITE_HEALTH_STATE_PATH: "/tmp/mantle-satellite-health.json"
+  MANTLE_SATELLITE_ENV_RESOLVER: "aws"
+  MANTLE_SATELLITE_VPC_ID: {{ required "satellite.vpcId is required" .Values.satellite.vpcId | quote }}
+  AWS_REGION: {{ required "satellite.awsRegion is required" .Values.satellite.awsRegion | quote }}
+  AWS_DEFAULT_REGION: {{ required "satellite.awsRegion is required" .Values.satellite.awsRegion | quote }}
